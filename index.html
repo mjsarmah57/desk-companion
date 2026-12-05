@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desk">
 <title>Desk Companion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -920,8 +927,9 @@ const fsToggle=async()=>{try{if(document.fullscreenElement)await document.exitFu
 const CC=[['dim','moon','Night dim','var(--indigo)',()=>B.classList.contains('dimmed'),()=>setDim(!B.classList.contains('dimmed'))],
  ['fs','expand','Full screen','var(--blue)',()=>!!document.fullscreenElement,fsToggle],
  ['voice','speaker','Spoken replies','var(--green)',()=>S.voice,()=>{S.voice=!S.voice;save();drawCC()}],
- ['glass','sparkle','Liquid glass','var(--purple)',()=>!S.solid,()=>{S.solid=!S.solid;B.classList.toggle('solid',S.solid);save();drawCC()}]];
-const drawCC=()=>{$('#cc').innerHTML=CC.map(([k,ic,n,c,on])=>`<button class="cct" data-cc="${k}" aria-pressed="${on()}" style="--c:${c}"><span class="ic">${icon(ic)}</span><b>${n}</b></button>`).join('')};
+ ['glass','sparkle','Liquid glass','var(--purple)',()=>!S.solid,()=>{S.solid=!S.solid;B.classList.toggle('solid',S.solid);save();drawCC()}],
+ ['install','home','Install app','var(--orange)',()=>false,()=>installApp()]];
+const drawCC=()=>{$('#cc').innerHTML=CC.filter(c=>c[0]!=='install'||canInstall).map(([k,ic,n,c,on])=>`<button class="cct" data-cc="${k}" aria-pressed="${on()}" style="--c:${c}"><span class="ic">${icon(ic)}</span><b>${n}</b></button>`).join('')};
 $('#cc').addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(!b)return;CC.find(c=>c[0]===b.dataset.cc)[5]()});
 document.addEventListener('fullscreenchange',drawCC);
 
@@ -1020,6 +1028,15 @@ const second=()=>{tick();drawFocus();drawTimers();const now=Date.now();
   if(curPage===0)drawUp();if(locked){const h=lockChips();$$('.lst').forEach(e=>e.innerHTML=h)}
   if(!locked&&S.idle&&!busy&&!listening&&!ringing&&!B.classList.contains('sheeton')&&!B.classList.contains('sirion')&&now-lastAct>S.idle*60e3){if(S.idlePin&&pinHash)lockNow();else showLock(true)}
   if(!locked&&S.breakEvery&&!(F.run&&F.mode==='Break')&&now-lastBreak>S.breakEvery*60e3){lastBreak=now;chime();toast('Stand up, stretch, sip some water');speak('Quick break. Stand up and stretch for a minute.')}};
+
+/* ---------- installable app (PWA) ---------- */
+let instEv=null,canInstall=false;
+const standalone=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;canInstall=!standalone();drawCC()});
+addEventListener('appinstalled',()=>{instEv=null;canInstall=false;drawCC();toast('Installed. Open Desk from your home screen.')});
+const installApp=async()=>{if(!instEv){toast('Use the browser menu → Install app / Add to Home screen');return}instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;canInstall=false;drawCC()};
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+if(standalone())keepAwake();
 
 /* ---------- native voice fallback (works when hosted outside Claude) ---------- */
 const nativeDict=()=>{const NSR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!NSR)return null;let r=null;const h={};
