@@ -259,7 +259,10 @@ textarea{width:100%;flex:1;min-height:90px;border-radius:14px;border:0;backgroun
 <section class="page" id="pg-tools" data-name="Tools" aria-label="Tools">
   <article class="w r2 tall" style="--c:var(--orange)"><header class="wh"><span class="ic" data-ic="calc"></span>Calculator</header>
     <div class="calc"><div class="cdisp"><small id="cExp"></small><b id="cOut">0</b></div><div class="ckeys" id="ckeys"></div></div></article>
-  <article class="w c2" style="--c:var(--yellow)"><header class="wh"><span class="ic" data-ic="note"></span>Notes<small id="nSaved">on this tablet</small></header><textarea id="notes" placeholder="Numbers, ideas, things to remember…" aria-label="Notes"></textarea></article>
+  <article class="w" style="--c:var(--yellow)"><header class="wh"><span class="ic" data-ic="note"></span>Notes<small id="nSaved">on this tablet</small></header><textarea id="notes" placeholder="Numbers, ideas, things to remember…" aria-label="Notes"></textarea></article>
+  <article class="w bjw" style="--c:var(--orange)"><header class="wh"><span class="ic" data-ic="diya"></span>Bhajan<small id="bjDay"></small></header>
+    <div class="bjnow"><div class="bjart"><span class="ic" data-ic="diya"></span></div><div style="min-width:0"><b id="bjTitle">Morning and evening bhajan</b><small id="bjNext"></small></div></div>
+    <div class="row" style="margin-top:auto"><button class="btn s p" id="bjPlay" style="--c:var(--orange)">Play now</button><button class="btn s" id="bjSetBtn">Schedule</button></div></article>
   <article class="w" style="--c:var(--teal)"><header class="wh"><span class="ic" data-ic="globe"></span>World clock</header><div class="scrl wc" id="wc"></div>
     <div class="add"><select class="in" id="zoneSel" aria-label="Add a city"></select><button class="btn s" id="zoneAdd">Add</button></div></article>
   <article class="w c2" style="--c:var(--pink)"><header class="wh"><span class="ic" data-ic="photo"></span>Photo frame<small id="phCount"></small></header>
@@ -445,6 +448,7 @@ body.sheeton .sheet{transform:none}
 .mem{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--l2);border-bottom:.5px solid var(--sep)}
 .mem span{flex:1}
 </style>
+<div class="bjp" id="bjp" hidden><div class="bjpv" id="bjpv"></div><div class="bjpi"><span class="ic" data-ic="diya"></span><div style="min-width:0;flex:1"><b id="bjpT">Bhajan</b><small id="bjpS"></small></div><button class="btn s" id="bjpGo" hidden>Tap to play</button><button class="btn s p" id="bjpStop" style="--c:var(--orange)">Stop</button></div></div>
 <div class="dim" id="dim"></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="scrim" id="scrim"></div>
@@ -480,6 +484,14 @@ body.sheeton .sheet{transform:none}
     <div class="sr"><span>Announce timetable</span><button class="tg" id="annTg" aria-label="Announce timetable"></button></div>
     <div class="note">Remembered (say “remember that…”):</div><div id="memList"></div>
     <div class="sr"><span>Clear conversation</span><button class="btn s" id="clearChat">Clear</button></div></div>
+  <p class="gt" id="bjSec">Bhajan schedule</p>
+  <div class="grp"><div class="sr"><span>Play automatically</span><button class="tg" id="bjOn" aria-label="Play bhajans automatically"></button></div>
+    <div class="sr"><span>Morning</span><input class="in sel" id="bjM" type="time" style="max-width:130px;flex:none"></div>
+    <div class="sr"><span>Evening</span><input class="in sel" id="bjE" type="time" style="max-width:130px;flex:none"></div>
+    <div class="sr"><span>Stop after</span><select id="bjDur"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="0">When it ends</option></select></div>
+    <div class="sr"><span>Volume (bells and your songs)</span><input type="range" id="bjVol" min="10" max="100" style="max-width:150px"></div>
+    <div class="note">For each day: choose built-in temple bells, songs from this tablet, or a YouTube link. “Find on YouTube” searches the suggested bhajan; copy the video link and paste it here.</div>
+    <div id="bjDays"></div></div>
   <p class="gt">Wellbeing</p>
   <div class="grp"><div class="sr"><span>Stand-up reminder</span><select id="breakSel"><option value="0">Off</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">90 min</option></select></div>
     <div class="sr"><span>Water goal</span><select id="waterSel"><option>6</option><option>8</option><option>10</option><option>12</option></select></div>
@@ -532,6 +544,36 @@ body.solid .w,body.solid .clockw,body.solid .focusw{background:rgba(28,28,32,.92
 body.solid .w::after{display:none}
 body.solid .dock,body.solid .sheet,body.solid .siri,body.solid .toast,body.solid .sc,body.solid .pad button{-webkit-backdrop-filter:none;backdrop-filter:none}
 body.solid .dock{background:rgba(44,44,50,.96)}body.solid .sheet{background:#1c1c1e!important}body.solid .siri{background:rgba(0,0,0,.88)}body.solid .toast{background:#2c2c2e}
+</style>
+<style>
+.bjw .wh small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bjd>.in{height:38px;border-radius:10px}
+.bjnow{display:flex;align-items:center;gap:12px}
+.bjart{width:56px;height:56px;flex:none;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,#ffd36e,#ff7a1a 55%,#7a2a00);box-shadow:0 8px 24px -8px #ff9f0a}
+.bjart .ic{width:28px;height:28px;color:#3a1400}
+.bjw.on .bjart{animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{filter:brightness(1.25);transform:scale(1.04)}}
+.bjnow b{display:block;font:700 16px/1.25 var(--rd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bjnow small{display:block;color:var(--l2);font-size:13px}
+.bjp{position:fixed;right:calc(14px + var(--sr));bottom:calc(var(--dk) + var(--sbt) + 10px);z-index:22;width:min(360px,calc(100vw - 28px));border-radius:22px;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),rgba(20,14,10,.7);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 24px 60px rgba(0,0,0,.5)}
+.bjp[hidden]{display:none}
+.bjpv iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.bjpi{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.bjpi>.ic{width:26px;height:26px;color:var(--orange);flex:none}
+.bjpi b{display:block;font:700 15px var(--rd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bjpi small{display:block;color:var(--l2);font-size:12px}
+body.locked .bjp{bottom:calc(20px + var(--sbt))}
+.bjd{padding:10px 0;border-bottom:.5px solid var(--sep);display:flex;flex-direction:column;gap:8px}
+.bjd:last-child{border:0}
+.bjd h5{margin:0;font:700 15px var(--rd);display:flex;align-items:center;gap:8px}
+.bjd h5 .today{font:600 11px Inter,sans-serif;background:var(--orange);color:#000;border-radius:999px;padding:1px 8px}
+.bjd .in{background:rgba(255,255,255,.1)}
+.bjs{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;align-items:center;font-size:13px;color:var(--l2)}
+.bjs .row{gap:6px;align-items:center}
+.bjs select{height:36px;border-radius:10px;background:rgba(255,255,255,.1);border:0;padding:0 8px;color-scheme:dark}
+.bjs a{color:var(--orange);font-size:13px;text-decoration:none;white-space:nowrap}
+.bjs .in{height:36px;font-size:14px}
+.bjs label.btn{cursor:pointer}
 </style>
 <style>
 /* ===== Responsive fit: every screen, every device ===== */
@@ -626,7 +668,7 @@ next:'<path d="M5 12h14M13 6l6 6-6 6"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-
 flag:'<path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/>',alarm:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3L2 6M19 3l3 3"/>',wave:'<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',watch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4M18.5 5.5L20 4"/>',chart:'<path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/>',
 calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 12h0M12 12h0M15.5 12h0M8.5 16h0M12 16h0M15.5 16h0"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',photo:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
 x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3.5"/>',prev:'<path d="M19 6l-8 6 8 6zM11 6l-8 6 8 6z" fill="currentColor"/>',nextT:'<path d="M5 6l8 6-8 6zM13 6l8 6-8 6z" fill="currentColor"/>',
-moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',speaker:'<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 010 7"/>',sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',coffee:'<path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17M8 2v3M12 2v3"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/>',door:'<path d="M5 21V4a1 1 0 011-1h9l3 2v16"/><path d="M3 21h18M13 12h.01"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',wifi:'<path d="M2 8.5a15 15 0 0120 0M5 12a10.5 10.5 0 0114 0M8.5 15.5a5.5 5.5 0 017 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>'};
+moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',speaker:'<path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 010 7"/>',sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',coffee:'<path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17M8 2v3M12 2v3"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/>',door:'<path d="M5 21V4a1 1 0 011-1h9l3 2v16"/><path d="M3 21h18M13 12h.01"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',diya:'<path d="M3 14c0 3 4 5 9 5s9-2 9-5H3z"/><path d="M12 4c1.5 2 2.5 3.5 2.5 5a2.5 2.5 0 01-5 0c0-1.5 1-3 2.5-5z"/>',wifi:'<path d="M2 8.5a15 15 0 0120 0M5 12a10.5 10.5 0 0114 0M8.5 15.5a5.5 5.5 0 017 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>'};
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k]||''}</svg>`;
 const fillIcons=(root=document)=>root.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=icon(e.dataset.ic)});
 
@@ -640,6 +682,14 @@ const DEF=()=>({v:4,
   alarms:[{id:'s1',t:'07:00',n:'Wake up',on:false,last:''}],
   zones:['Europe/London','America/New_York','Asia/Dubai'],
   routines:[{id:'r1',n:'Study mode',focus:'50',sound:'rain',dim:false,lock:false,ic:'book'},{id:'r2',n:'Night owl',focus:'25',sound:'brown',dim:true,lock:false,ic:'moon'},{id:'r3',n:'Quick break',focus:'break',sound:'off',dim:false,lock:false,ic:'coffee'},{id:'r4',n:'Leaving desk',focus:'',sound:'off',dim:false,lock:true,ic:'door'}],
+  bhajan:{on:true,m:'06:30',e:'18:30',dur:20,vol:70,last:{m:'',e:''},days:[
+   {g:'Surya Dev',m:{src:'bells',yt:'',q:'Aditya Hridaya Stotram'},e:{src:'bells',yt:'',q:'Om Jai Jagdish Hare aarti'}},
+   {g:'Shiv ji',m:{src:'bells',yt:'',q:'Om Namah Shivaya dhun'},e:{src:'bells',yt:'',q:'Om Jai Shiv Omkara aarti'}},
+   {g:'Hanuman ji',m:{src:'bells',yt:'',q:'Hanuman Chalisa Hariharan'},e:{src:'bells',yt:'',q:'Aarti Kije Hanuman Lala Ki'}},
+   {g:'Ganesh ji',m:{src:'bells',yt:'',q:'Ganesh Vandana morning bhajan'},e:{src:'bells',yt:'',q:'Jai Ganesh Deva aarti'}},
+   {g:'Vishnu ji',m:{src:'bells',yt:'',q:'Vishnu Sahasranamam'},e:{src:'bells',yt:'',q:'Om Jai Jagdish Hare aarti'}},
+   {g:'Durga Maa, Lakshmi Maa',m:{src:'bells',yt:'',q:'Mahalakshmi Ashtakam'},e:{src:'bells',yt:'',q:'Jai Ambe Gauri aarti'}},
+   {g:'Shani Dev, Hanuman ji',m:{src:'bells',yt:'',q:'Hanuman Chalisa'},e:{src:'bells',yt:'',q:'Jai Jai Shani Dev aarti'}}]},
   timers:[],notes:'',flog:{},fcnt:{d:'',n:0},water:{d:'',n:0},memory:[],samples:true});
 let D=ls.get('dc4',null)||ls.get('dc3',null);
 if(!D){D=DEF();const s2=ls.get('dc2_set',null);if(s2){const{theme,...rest}=s2;Object.assign(D.set,rest)}const t2=ls.get('dc2_tasks',null);if(t2)D.tasks=t2.map(x=>({id:String(x.id),t:x.t,d:!!x.d}));D.notes=ls.get('dc2_notes','')||'';D.flog=ls.get('dc2_flog',{})}
@@ -708,7 +758,7 @@ let bat=null;
 try{if(navigator.getBattery)navigator.getBattery().then(b=>{bat=b;['levelchange','chargingchange'].forEach(e=>b.addEventListener(e,drawSB));drawSB()}).catch(()=>{})}catch(e){}
 addEventListener('online',()=>drawSB());addEventListener('offline',()=>drawSB());
 const drawSB=()=>{const d=new Date();$('#sbL').innerHTML=`<span>${esc(hm(d))}</span><span>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}</span>`;
-  const r=[];if(F.run)r.push(`<span class="ic" style="color:var(--red)">${icon('target')}</span>`);if(sndKind)r.push(`<span class="ic" style="color:var(--teal)">${icon('wave')}</span>`);
+  const r=[];if(F.run)r.push(`<span class="ic" style="color:var(--red)">${icon('target')}</span>`);if(sndKind)r.push(`<span class="ic" style="color:var(--teal)">${icon('wave')}</span>`);if(typeof BJ!=='undefined'&&BJ.on)r.push(`<span class="ic" style="color:var(--orange)">${icon('diya')}</span>`);
   r.push(navigator.onLine===false?'<span>Offline</span>':`<span class="ic">${icon('wifi')}</span>`);
   if(bat){const p=Math.round(bat.level*100);r.push(`<span class="batt">${p}%<span class="bshape${bat.charging?' chg':''}"><i style="width:${p}%${p<=20&&!bat.charging?';background:var(--red)':''}"></i></span></span>`)}
   $('#sbR').innerHTML=r.join('')};
@@ -891,9 +941,9 @@ notes.addEventListener('input',()=>{D.notes=notes.value;save();$('#nSaved').text
 
 /* ---------- photos (IndexedDB) ---------- */
 let photos=[],phI=0,dbP=null;
-const db=()=>dbP||(dbP=new Promise((res,rej)=>{try{const r=indexedDB.open('deskc',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
-const dbAll=async()=>{const d=await db();return new Promise((res,rej)=>{const q=d.transaction('photos').objectStore('photos').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})};
-const dbDo=async(fn)=>{const d=await db();return new Promise((res,rej)=>{const tr=d.transaction('photos','readwrite');fn(tr.objectStore('photos'));tr.oncomplete=res;tr.onerror=()=>rej(tr.error)})};
+const db=()=>dbP||(dbP=new Promise((res,rej)=>{try{const r=indexedDB.open('deskc',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos',{keyPath:'id'});if(!d.objectStoreNames.contains('audio'))d.createObjectStore('audio',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const dbAll=async(st='photos')=>{const d=await db();return new Promise((res,rej)=>{const q=d.transaction(st).objectStore(st).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})};
+const dbDo=async(fn,st='photos')=>{const d=await db();return new Promise((res,rej)=>{const tr=d.transaction(st,'readwrite');fn(tr.objectStore(st));tr.oncomplete=res;tr.onerror=()=>rej(tr.error)})};
 const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=rej;im.src=u});
 const loadPhotos=async()=>{try{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=(await dbAll()).map(p=>({id:p.id,url:URL.createObjectURL(p.blob)}))}catch(e){photos=[]}drawPhotos()};
 const drawPhotos=()=>{$('#phCount').textContent=photos.length?photos.length+' photos':'';$('#frEmpty').style.display=photos.length?'none':'grid';
@@ -967,7 +1017,7 @@ const syncSet=()=>{tg('#h24',S.h24);tg('#starTg',S.stars);tg('#voiceTg',S.voice)
   $('#nameIn').value=S.name;$('#idleSel').value=S.idle;$('#voiceSel').value=S.voiceName;$('#breakSel').value=S.breakEvery;$('#waterSel').value=S.waterGoal;$('#nFrom').value=S.nFrom;$('#nTo').value=S.nTo;
   $('#faces').innerHTML=[['ring','Ring'],['analog','Analog'],['minimal','Big'],['photos','Photos']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${S.face===k}">${n}</button>`).join('');
   $('#curRow').style.display=pinHash?'flex':'none';$('#pinDel').style.display=pinHash?'':'none';$('#pinNote').textContent=pinHash?'Passcode is set. Enter the current one to change or remove it.':'Set a 4-digit passcode to use the lock screen.';
-  $('#memList').innerHTML=D.memory.length?D.memory.map((m,i)=>`<div class="mem"><span>${esc(m)}</span><button class="x" data-m="${i}" aria-label="Forget">✕</button></div>`).join(''):'<div class="note">Nothing yet.</div>';drawRtEdit()};
+  drawBjSet();$('#memList').innerHTML=D.memory.length?D.memory.map((m,i)=>`<div class="mem"><span>${esc(m)}</span><button class="x" data-m="${i}" aria-label="Forget">✕</button></div>`).join(''):'<div class="note">Nothing yet.</div>';drawRtEdit()};
 const openSheet=pin=>{closeSiri();syncSet();B.classList.add('sheeton');$('#pinMsg').textContent=pin?'Set a passcode first, then the screen will lock.':'';if(pin)setTimeout(()=>$('#pin1').focus(),400)};
 const closeSheet=()=>{B.classList.remove('sheeton');['#pinCur','#pin1','#pin2'].forEach(s=>$(s).value='')};
 $('#setBtn').addEventListener('click',()=>openSheet(false));
@@ -1020,7 +1070,7 @@ const openSiri=()=>{B.classList.add('sirion');lastAct=Date.now()};
 const closeSiri=()=>{B.classList.remove('sirion');try{if(dict&&listening)dict.stop().catch(()=>{})}catch(e){}if(tts)try{tts.stop()}catch(e){}siriState('')};
 const addMsg=(who,text)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('#log').appendChild(d);$('#log').scrollTop=1e9;return d};
 const pill=t=>{const d=document.createElement('div');d.className='pill';d.textContent=t;$('#log').appendChild(d);$('#log').scrollTop=1e9};
-const SUG=['Daily briefing','Start study mode','Set an alarm for 7 am','Remind me at 9 pm to revise','Quiz me on Indian Polity','What should I focus on now?','Plan my evening'];
+const SUG=['Play today’s bhajan','Daily briefing','Start study mode','Set an alarm for 7 am','Remind me at 9 pm to revise','Quiz me on Indian Polity','What should I focus on now?','Plan my evening'];
 $('#sug').innerHTML=SUG.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');
 $('#sug').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(b.textContent)});
 $('#sClose').addEventListener('click',closeSiri);
@@ -1047,6 +1097,8 @@ const TOOLS=[
  {name:'add_note',description:'Append a line to notes.',inputSchema:O({text:{type:'string'}},['text']),execute:({text})=>{D.notes=notes.value=(notes.value?notes.value+'\n':'')+text;save();pill('Note saved');return{ok:true}}},
  {name:'play_sound',description:'Ambient sound or off.',inputSchema:O({kind:{type:'string',enum:['rain','brown','waves','white','off']}},['kind']),execute:({kind})=>{playSound(kind);pill(kind==='off'?'Sound off':'Playing '+kind);return{ok:true}}},
  {name:'stopwatch',description:'Control the stopwatch.',inputSchema:O({action:{type:'string',enum:['start','stop','lap','reset']}},['action']),execute:({action})=>{if(action==='start'&&!SW.run)$('#swGo').click();if(action==='stop'&&SW.run)$('#swGo').click();if(action==='lap'&&SW.run)$('#swLap').click();if(action==='reset'){if(SW.run)$('#swGo').click();$('#swLap').click()}return{elapsed:swFmt(swNow())}}},
+ {name:'play_bhajan',description:"Play today's bhajan now (morning or evening set).",inputSchema:O({slot:{type:'string',enum:['morning','evening']}}),execute:({slot})=>{bjPlay(slot==='evening'?'e':slot==='morning'?'m':bjSlotNow());pill('Bhajan');return{ok:true,deity:D.bhajan.days[new Date().getDay()].g}}},
+ {name:'stop_bhajan',description:'Stop the bhajan.',execute:()=>{bjStop();return{ok:true}}},
  {name:'show_page',description:'Switch the screen to a page.',inputSchema:O({page:{type:'string',enum:['home','planner','focus','tools']}},['page']),execute:({page})=>{goPage(['home','planner','focus','tools'].indexOf(page));return{ok:true}}},
  {name:'remember',description:'Remember a fact the user asks you to remember.',inputSchema:O({fact:{type:'string'}},['fact']),execute:({fact})=>{D.memory.push(String(fact).slice(0,200));D.memory=D.memory.slice(-40);save();pill('Remembered');return{ok:true}}},
  {name:'forget',description:'Forget remembered facts matching text.',inputSchema:O({text:{type:'string'}},['text']),execute:({text})=>{const q=String(text).toLowerCase(),n=D.memory.length;D.memory=D.memory.filter(m=>!m.toLowerCase().includes(q));save();pill('Forgotten');return{removed:n-D.memory.length}}},
@@ -1063,6 +1115,7 @@ Remembered facts: ${D.memory.length?D.memory.join(' | '):'none yet'}.
 Local time: ${new Date().toLocaleString()}.`;
 
 const local=q=>{const s=q.toLowerCase();let m;
+  if(/bhajan|aarti|bhakti|prayer/.test(s)){if(/stop|band/.test(s)){bjStop();return'Bhajan stopped.'}bjPlay(/evening|aarti|sham/.test(s)?'e':/morning|subah/.test(s)?'m':bjSlotNow());return'Playing '+DAYS[new Date().getDay()]+' bhajan for '+D.bhajan.days[new Date().getDay()].g+'.'}
   const r=D.routines.find(r=>s.includes(r.n.toLowerCase()));if(r){runRoutine(r);return r.n+' started.'}
   if(/\block\b/.test(s)){setTimeout(lockNow,800);return pinHash?'Locking now.':'Set a passcode first.'}
   if(/alarm/.test(s)&&(m=s.match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/))){let h=+m[1];if(m[3]==='pm'&&h<12)h+=12;if(m[3]==='am'&&h===12)h=0;const t=pad(h)+':'+(m[2]||'00');addAlarm(t,'Alarm');return'Alarm set for '+t12(t)+' every day.'}
@@ -1096,17 +1149,70 @@ $('#orbBtn').addEventListener('click',listen);$('#micBtn').addEventListener('cli
 
 /* ---------- jobs ---------- */
 const inNight=n=>S.nFrom<=S.nTo?(n>=S.nFrom&&n<S.nTo):(n>=S.nFrom||n<S.nTo);
-const minuteJobs=d=>{const n=hhmm(d),today=dk(d);drawSch();drawCds();drawWorld();drawUp();
+const minuteJobs=d=>{const n=hhmm(d),today=dk(d);bjMinute(n,today);drawSch();drawCds();drawWorld();drawUp();
   D.alarms.forEach(a=>{if(a.on&&a.t===n&&a.last!==today){a.last=today;save();showRing(t12(a.t),a.n||'Alarm')}});
   if(S.announce&&!ringing){const b=D.schedule.find(x=>x.t===n);if(b){chime();toast(locked?'Next block starting':'Time for '+b.n);if(!locked)speak('Time for '+b.n)}}
   const night=inNight(n);B.classList.toggle('nightred',S.red&&night);
   if(S.night&&night!==nightOn){nightOn=night;setDim(night)}
   if(d.getHours()===0&&d.getMinutes()===0){drawHabits();drawWater();drawWeek();drawCal()}
 };
-const second=()=>{tick();drawFocus();drawTimers();const now=Date.now();
+const second=()=>{tick();drawFocus();drawTimers();bjTick();const now=Date.now();
   if(curPage===0)drawUp();if(locked){const h=lockChips();$$('.lst').forEach(e=>e.innerHTML=h)}
   if(!locked&&S.idle&&!busy&&!listening&&!ringing&&!B.classList.contains('sheeton')&&!B.classList.contains('sirion')&&now-lastAct>S.idle*60e3){if(S.idlePin&&pinHash)lockNow();else showLock(true)}
   if(!locked&&S.breakEvery&&!(F.run&&F.mode==='Break')&&now-lastBreak>S.breakEvery*60e3){lastBreak=now;chime();toast('Stand up, stretch, sip some water');speak('Quick break. Stand up and stretch for a minute.')}};
+
+/* ---------- bhajan (morning & evening, day-wise) ---------- */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const BJ={on:false,kind:'',until:0,audio:null,nodes:[],list:[],i:0,urls:[],title:''};
+const bjSlotNow=()=>new Date().getHours()<14?'m':'e';
+const ytParse=u=>{try{const x=new URL(String(u).trim());let id='',list=x.searchParams.get('list')||'';if(/youtu\.be$/.test(x.hostname))id=x.pathname.slice(1,12);else{id=x.searchParams.get('v')||'';const m=x.pathname.match(/\/(shorts|live|embed)\/([\w-]{11})/);if(m)id=m[2]}if(id&&!/^[\w-]{11}$/.test(id))id='';if(list&&!/^[\w-]+$/.test(list))list='';return(id||list)?{id,list}:null}catch(e){return null}};
+const ytEmbed=y=>'https://www.youtube.com/embed/'+(y.id?y.id+'?':'videoseries?')+(y.list?'list='+y.list+'&':'')+'autoplay=1&rel=0&playsinline=1&modestbranding=1';
+const bjFiles=async(day,slot)=>{try{return(await dbAll('audio')).filter(a=>a.k===day+slot)}catch(e){return[]}};
+const bellsStart=()=>{unlockAudio();if(!ac)return;const g=ac.createGain();g.gain.value=(D.bhajan.vol||70)/100;g.connect(ac.destination);const nodes=[];
+  [130.81,196,261.63].forEach((f,i)=>{const o=ac.createOscillator(),lp=ac.createBiquadFilter(),og=ac.createGain();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=700;og.gain.value=[.05,.035,.02][i];
+    const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.07+i*.03;lg.gain.value=og.gain.value*.6;l.connect(lg).connect(og.gain);o.connect(lp).connect(og).connect(g);o.start();l.start();nodes.push(o,l)});
+  const strike=()=>{if(!BJ.on||BJ.kind!=='bells')return;const base=[523.25,587.33,659.25,783.99][Math.floor(Math.random()*4)],t=ac.currentTime;
+    [1,2.76,5.4,8.93].forEach((p,i)=>{const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=base*p;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.22/(i+1),t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+4.5/(i*.6+1));o.connect(e).connect(g);o.start(t);o.stop(t+5)});
+    BJ.nodes._t=setTimeout(strike,5000+Math.random()*6000)};
+  BJ.nodes=nodes;BJ.nodes._g=g;setTimeout(strike,800)};
+const bjUI=()=>{const d=new Date(),day=d.getDay(),c=D.bhajan.days[day];$('#bjDay').textContent=c.g;
+  $('.bjw').classList.toggle('on',BJ.on);$('#bjTitle').textContent=BJ.on?BJ.title:'Morning and evening bhajan';
+  $('#bjNext').textContent=BJ.on?(BJ.until?'Stops in '+fmt(BJ.until-Date.now()):'Playing'):(D.bhajan.on?'Auto: '+t12(D.bhajan.m)+' and '+t12(D.bhajan.e):'Auto-play is off');
+  $('#bjPlay').textContent=BJ.on?'Stop':'Play now';$('#bjpS').textContent=BJ.until?'Stops in '+fmt(BJ.until-Date.now()):DAYS[day]+' · '+c.g};
+const bjStop=()=>{BJ.on=false;clearTimeout(BJ.nodes&&BJ.nodes._t);(BJ.nodes||[]).forEach(n=>{try{n.stop()}catch(e){}});try{BJ.nodes&&BJ.nodes._g&&BJ.nodes._g.disconnect()}catch(e){}BJ.nodes=[];
+  if(BJ.audio){try{BJ.audio.pause()}catch(e){}BJ.audio=null}BJ.urls.forEach(u=>URL.revokeObjectURL(u));BJ.urls=[];$('#bjpv').innerHTML='';$('#bjp').hidden=true;$('#bjpGo').hidden=true;BJ.kind='';bjUI();drawSB()};
+const bjPlay=async(slot,auto)=>{bjStop();const day=new Date().getDay(),c=D.bhajan.days[day],cfg=c[slot||bjSlotNow()];stopSound();
+  BJ.on=true;BJ.until=D.bhajan.dur?Date.now()+D.bhajan.dur*60e3:0;const label=(slot||bjSlotNow())==='m'?'Morning bhajan':'Evening aarti';BJ.title=label+' · '+c.g;$('#bjpT').textContent=BJ.title;
+  let src=cfg.src;const y=src==='yt'?ytParse(cfg.yt):null;const files=src==='files'?await bjFiles(day,slot||bjSlotNow()):[];
+  if(src==='yt'&&!y)src='bells';if(src==='files'&&!files.length)src='bells';BJ.kind=src;
+  if(src==='yt'){$('#bjpv').innerHTML=`<iframe src="${ytEmbed(y)}" title="Bhajan" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;$('#bjp').hidden=false}
+  else if(src==='files'){BJ.list=files;BJ.i=0;const a=new Audio();BJ.audio=a;a.volume=(D.bhajan.vol||70)/100;
+    const next=()=>{if(!BJ.on||BJ.kind!=='files')return;const f=BJ.list[BJ.i%BJ.list.length];BJ.i++;const u=URL.createObjectURL(f.blob);BJ.urls.push(u);a.src=u;$('#bjpS').textContent=f.name||'';a.play().catch(()=>{$('#bjpGo').hidden=false})};
+    a.onended=()=>{if(!D.bhajan.dur&&BJ.i>=BJ.list.length){bjStop();return}next()};$('#bjp').hidden=false;next()}
+  else{bellsStart();$('#bjp').hidden=false;setTimeout(()=>{if(BJ.on&&BJ.kind==='bells'&&(!ac||ac.state!=='running'))$('#bjpGo').hidden=false},900)}
+  toast((auto?'':'')+BJ.title);bjUI();drawSB()};
+$('#bjpGo').addEventListener('click',()=>{unlockAudio();$('#bjpGo').hidden=true;if(BJ.audio)BJ.audio.play().catch(()=>{});if(BJ.kind==='bells'&&!(BJ.nodes||[]).length)bellsStart()});
+$('#bjpStop').addEventListener('click',bjStop);
+$('#bjPlay').addEventListener('click',()=>{unlockAudio();BJ.on?bjStop():bjPlay(bjSlotNow())});
+$('#bjSetBtn').addEventListener('click',()=>{openSheet(false);setTimeout(()=>$('#bjSec').scrollIntoView({behavior:'smooth'}),420)});
+const bjTick=()=>{if(BJ.on&&BJ.until&&Date.now()>BJ.until)bjStop();if(curPage===3||BJ.on)bjUI()};
+const bjMinute=(n,today)=>{const b=D.bhajan;if(!b.on)return;['m','e'].forEach(sl=>{if(b[sl]===n&&b.last[sl]!==today){b.last[sl]=today;save();bjPlay(sl,true)}})};
+const drawBjSet=async()=>{const b=D.bhajan,td=new Date().getDay();tg('#bjOn',b.on);$('#bjM').value=b.m;$('#bjE').value=b.e;$('#bjDur').value=b.dur;$('#bjVol').value=b.vol;
+  let all=[];try{all=await dbAll('audio')}catch(e){}
+  const slot=(d,sl)=>{const c=b.days[d][sl],n=all.filter(a=>a.k===d+sl).length;return`<div class="bjs"><span>${sl==='m'?'Morning':'Evening'}</span><div class="row"><select data-d="${d}" data-s="${sl}" data-f="src"><option value="bells" ${c.src==='bells'?'selected':''}>Temple bells</option><option value="files" ${c.src==='files'?'selected':''}>My songs${n?' ('+n+')':''}</option><option value="yt" ${c.src==='yt'?'selected':''}>YouTube link</option></select>
+    ${c.src==='files'?`<label class="btn s">Add songs<input type="file" accept="audio/*" multiple hidden data-d="${d}" data-s="${sl}" data-f="up"></label>${n?`<button class="btn s" data-d="${d}" data-s="${sl}" data-f="clr">Clear</button>`:''}`:''}
+    ${c.src==='yt'?`<input class="in" placeholder="Paste YouTube link" value="${esc(c.yt)}" data-d="${d}" data-s="${sl}" data-f="yt">`:''}
+    <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.q)}" target="_blank" rel="noopener">Find “${esc(c.q)}” on YouTube</a></div></div>`};
+  $('#bjDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="bjd"><h5>${DAYS[d]}${d===td?'<span class="today">Today</span>':''}</h5><input class="in" placeholder="Deity for this day" value="${esc(b.days[d].g)}" data-d="${d}" data-f="g" aria-label="${DAYS[d]} deity">${slot(d,'m')}${slot(d,'e')}</div>`).join('')};
+$('#bjDays').addEventListener('change',async e=>{const t=e.target,d=+t.dataset.d,sl=t.dataset.s,f=t.dataset.f;if(isNaN(d))return;const c=D.bhajan.days[d];
+  if(f==='g'){c.g=t.value.trim()||c.g;save();bjUI();return}if(f==='src'){c[sl].src=t.value;save();drawBjSet();return}if(f==='yt'){c[sl].yt=t.value.trim();save();if(c[sl].yt&&!ytParse(c[sl].yt))toast("That doesn't look like a YouTube link");return}
+  if(f==='up'){const fs=[...t.files].slice(0,20);if(!fs.length)return;toast('Saving '+fs.length+' song'+(fs.length>1?'s':'')+'…');try{for(const x of fs)await dbDo(st=>st.put({id:uid(),k:d+sl,name:x.name.replace(/\.[^.]+$/,''),blob:x}),'audio');toast('Songs saved')}catch(err){toast("Couldn't save songs in this browser")}drawBjSet()}});
+$('#bjDays').addEventListener('click',async e=>{const t=e.target.closest('[data-f=clr]');if(!t)return;const k=t.dataset.d+t.dataset.s;try{const all=await dbAll('audio');await dbDo(st=>all.filter(a=>a.k===k).forEach(a=>st.delete(a.id)),'audio')}catch(err){}drawBjSet()});
+$('#bjOn').addEventListener('click',()=>{D.bhajan.on=!D.bhajan.on;save();tg('#bjOn',D.bhajan.on);bjUI()});
+$('#bjM').addEventListener('change',e=>{D.bhajan.m=e.target.value||'06:30';save();bjUI()});
+$('#bjE').addEventListener('change',e=>{D.bhajan.e=e.target.value||'18:30';save();bjUI()});
+$('#bjDur').addEventListener('change',e=>{D.bhajan.dur=+e.target.value;save()});
+$('#bjVol').addEventListener('input',e=>{D.bhajan.vol=+e.target.value;save();if(BJ.audio)BJ.audio.volume=D.bhajan.vol/100;if(BJ.nodes&&BJ.nodes._g)BJ.nodes._g.gain.value=D.bhajan.vol/100});
 
 /* ---------- refresh ---------- */
 const refreshApp=async()=>{toast('Refreshing…');try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(e){}ls.set('dc4',D);setTimeout(()=>location.reload(),300)};
@@ -1140,7 +1246,7 @@ const nativeTTS=()=>{if(!('speechSynthesis' in window))return null;let cb=null;
   if(tts)tts.onState(({state})=>{if(state!=='speaking'&&$('#siri').classList.contains('talk'))siriState('')});else $('#voiceRow').style.display='none';
   $('#hint').textContent=sample?'Ask anything, or tell me to set alarms, start routines, plan your day':'Say things like “start study mode”, “set an alarm for 7 am”, “remind me at 9 pm to revise”'})();
 
-B.classList.toggle('solid',!!S.solid);fillIcons();size();applyTheme();startSky();drawScenes();drawPresets();drawFocus();drawTimers();drawAlarms();drawSch();drawTasks();drawCds();drawHabits();drawCal();drawWeek();drawWorld();drawSnd();drawSW();drawCalc();drawCC();drawSB();loadPhotos();markPage();second();
+B.classList.toggle('solid',!!S.solid);fillIcons();size();applyTheme();setTimeout(bjUI,0);startSky();drawScenes();drawPresets();drawFocus();drawTimers();drawAlarms();drawSch();drawTasks();drawCds();drawHabits();drawCal();drawWeek();drawWorld();drawSnd();drawSW();drawCalc();drawCC();drawSB();loadPhotos();markPage();second();
 setInterval(second,1000);setInterval(nextPhoto,12000);
 if(D.samples)setTimeout(()=>toast('Sample timetable, tasks and habits are filled in. Edit them anytime.'),800);
 }
