@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -34,47 +34,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;padding:0}
 .ic{display:inline-grid;place-items:center}.ic svg{width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>
-/* Liquid Glass layer: translucent frosted modules with specular edges over a vivid wallpaper */
-:root{--glass:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.09));--gtint:rgba(16,14,24,.3);--w2:rgba(255,255,255,.13);--l2:rgba(255,255,255,.78);--l3:rgba(255,255,255,.5);--sep:rgba(255,255,255,.14)}
-.vig{background:radial-gradient(130% 100% at 50% 40%,transparent 45%,rgba(0,0,0,.45))}
-.w{background:var(--glass),var(--gtint);-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);border-radius:32px;box-shadow:0 30px 60px -32px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.06);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.w::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.w::after{content:"";position:absolute;top:-45%;left:-25%;width:75%;height:85%;background:radial-gradient(closest-side,rgba(255,255,255,.1),transparent);pointer-events:none}
-.w:active{transform:scale(.992)}
-.clockw,.focusw{background:var(--glass),var(--gtint)}
-.clockw .bigt{text-shadow:0 8px 40px rgba(0,0,0,.25)}
-.wh{text-shadow:0 1px 8px rgba(0,0,0,.25)}
-.btn{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.btn.p,.btn[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px -8px var(--c,var(--a))}
-.in,.in.sel,.sr select{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
-.scene,.cct{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.scene .ic{box-shadow:0 6px 16px -6px var(--c)}
-.cct[aria-pressed=true]{background:rgba(255,255,255,.92)}
-.frame{background:rgba(255,255,255,.08)}
-.ckeys button{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.ckeys .f{background:rgba(255,255,255,.62);color:#000}
-.ckeys .o{background:var(--orange);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.mring svg circle:first-child,.bring svg circle:first-child{stroke:rgba(255,255,255,.14)}
-.dock{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),rgba(20,18,28,.25);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border-radius:34px;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.45)}
-.dock .d{color:rgba(255,255,255,.8)}
-.dock .d[aria-current=true]{background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.sbar{text-shadow:0 1px 6px rgba(0,0,0,.4);color:#fff}
-.sheet{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(22,20,30,.62)!important;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:inset 1px 0 0 rgba(255,255,255,.2)}
-.grp{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.seg{background:rgba(255,255,255,.1)}.seg button[aria-pressed=true]{background:rgba(255,255,255,.28)}
-.pinrow input,.rte .in,#nameIn,#bkText{background:rgba(255,255,255,.1)!important}
-.siri{background:rgba(6,4,12,.55);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%)}
-.msg.a,.chip,.ask input{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.toast{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.08)),rgba(30,28,38,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 20px 50px rgba(0,0,0,.4)}
-.sc{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.pad button{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-/* Reduce transparency */
-body.solid .w,body.solid .clockw,body.solid .focusw{background:rgba(28,28,32,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
-body.solid .w::after{display:none}
-body.solid .dock,body.solid .sheet,body.solid .siri,body.solid .toast,body.solid .sc,body.solid .pad button{-webkit-backdrop-filter:none;backdrop-filter:none}
-body.solid .dock{background:rgba(44,44,50,.96)}body.solid .sheet{background:#1c1c1e!important}body.solid .siri{background:rgba(0,0,0,.88)}body.solid .toast{background:#2c2c2e}
-</style>
+
 </head>
 <body>
 <canvas id="sky" class="bgc" aria-hidden="true"></canvas><canvas id="stars" class="bgc" aria-hidden="true"></canvas><div class="vig"></div>
@@ -531,6 +491,118 @@ body.sheeton .sheet{transform:none}
   <button class="btn" id="resetAll" style="color:var(--red)">Reset everything</button>
 </aside>
 
+<style>
+/* Liquid Glass layer: translucent frosted modules with specular edges over a vivid wallpaper */
+:root{--glass:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.09));--gtint:rgba(16,14,24,.3);--w2:rgba(255,255,255,.13);--l2:rgba(255,255,255,.78);--l3:rgba(255,255,255,.5);--sep:rgba(255,255,255,.14)}
+.vig{background:radial-gradient(130% 100% at 50% 40%,transparent 45%,rgba(0,0,0,.45))}
+.w{background:var(--glass),var(--gtint);-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%);border-radius:32px;box-shadow:0 30px 60px -32px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.06);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.w::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.w::after{content:"";position:absolute;top:-45%;left:-25%;width:75%;height:85%;background:radial-gradient(closest-side,rgba(255,255,255,.1),transparent);pointer-events:none}
+.w:active{transform:scale(.992)}
+.clockw,.focusw{background:var(--glass),var(--gtint)}
+.clockw .bigt{text-shadow:0 8px 40px rgba(0,0,0,.25)}
+.wh{text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.btn{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.btn.p,.btn[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px -8px var(--c,var(--a))}
+.in,.in.sel,.sr select{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.scene,.cct{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.scene .ic{box-shadow:0 6px 16px -6px var(--c)}
+.cct[aria-pressed=true]{background:rgba(255,255,255,.92)}
+.frame{background:rgba(255,255,255,.08)}
+.ckeys button{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ckeys .f{background:rgba(255,255,255,.62);color:#000}
+.ckeys .o{background:var(--orange);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.mring svg circle:first-child,.bring svg circle:first-child{stroke:rgba(255,255,255,.14)}
+.dock{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),rgba(20,18,28,.25);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border-radius:34px;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.45)}
+.dock .d{color:rgba(255,255,255,.8)}
+.dock .d[aria-current=true]{background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.sbar{text-shadow:0 1px 6px rgba(0,0,0,.4);color:#fff}
+.sheet{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(22,20,30,.62)!important;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:inset 1px 0 0 rgba(255,255,255,.2)}
+.grp{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.seg{background:rgba(255,255,255,.1)}.seg button[aria-pressed=true]{background:rgba(255,255,255,.28)}
+.pinrow input,.rte .in,#nameIn,#bkText{background:rgba(255,255,255,.1)!important}
+.siri{background:rgba(6,4,12,.55);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%)}
+.msg.a,.chip,.ask input{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.toast{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.08)),rgba(30,28,38,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 20px 50px rgba(0,0,0,.4)}
+.sc{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.pad button{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+/* Reduce transparency */
+body.solid .w,body.solid .clockw,body.solid .focusw{background:rgba(28,28,32,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.solid .w::after{display:none}
+body.solid .dock,body.solid .sheet,body.solid .siri,body.solid .toast,body.solid .sc,body.solid .pad button{-webkit-backdrop-filter:none;backdrop-filter:none}
+body.solid .dock{background:rgba(44,44,50,.96)}body.solid .sheet{background:#1c1c1e!important}body.solid .siri{background:rgba(0,0,0,.88)}body.solid .toast{background:#2c2c2e}
+</style>
+<style>
+/* ===== Responsive fit: every screen, every device ===== */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sbt:env(safe-area-inset-bottom,0px)}
+html,body{height:100dvh}
+.sbar{top:var(--st);padding-left:calc(22px + var(--sl));padding-right:calc(22px + var(--sr))}
+.pages{top:calc(var(--sb) + var(--st));bottom:calc(var(--dk) + var(--sbt))}
+.dock{bottom:calc(12px + var(--sbt))}
+.page{padding-left:max(clamp(12px,2vw,26px),var(--sl),calc((100% - 1760px)/2));padding-right:max(clamp(12px,2vw,26px),var(--sr),calc((100% - 1760px)/2))}
+input[type=range]{margin:0}
+.add{flex-wrap:wrap}.add .in{min-width:90px}.add .in[type=date],.add .in[type=time]{flex:1 0 110px!important}
+.clockw{container-type:inline-size}
+@supports (font-size:1cqi){.bigt{font-size:clamp(64px,min(27cqi,34vh),230px)}}
+.toast{width:max-content;max-width:min(92vw,560px)}
+.calc{width:100%;max-width:460px;margin:0 auto}
+.w{container-type:inline-size}
+@container (max-width:270px){.dots7{display:none}.it b{font-size:17px}}
+/* short landscape screens (small tablets, laptops with big zoom): keep 4x2 but let the page scroll instead of squashing */
+@media (orientation:landscape) and (min-width:1001px) and (max-height:760px){.page{grid-template-rows:repeat(2,minmax(330px,1fr))}}
+/* big monitors: a little more air and larger type */
+@media (min-width:1700px) and (min-height:950px){.w{padding:22px 24px}.wh{font-size:17px}.it span{font-size:15px}}
+/* stacked layouts (portrait tablets, phones, narrow windows): widgets size to their content */
+@media (max-width:1000px),(orientation:portrait){
+  .page{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:stretch}
+  .page>.w{flex:1 1 calc(50% - 12px);height:auto}
+  .page>.w.c2,.page>.clockw,.page>.focusw{flex-basis:100%}
+  .w{min-height:200px;overflow:visible;clip-path:inset(0 round 30px)}
+  .w.c2,.w.r2,.w.tall{grid-row:auto}
+  .clockw{grid-column:1/-1}
+  .w .scrl{flex:none;max-height:360px}
+  .calc,.scenes,.cc{flex:none}
+  .frame{flex:none;height:clamp(180px,40vw,320px)}
+  .week{height:120px}
+  textarea{flex:none;min-height:150px}
+  .clockw{min-height:clamp(300px,60vw,460px)}
+  .focusw{padding:24px 18px}
+  .bring{width:min(78vw,320px)}
+  .ckeys button{max-height:72px}}
+/* phones */
+@media (max-width:600px){
+  .page{gap:12px;padding-top:6px}
+  .w{border-radius:26px;padding:14px 16px}
+  .sbar{padding-left:calc(16px + var(--sl));padding-right:calc(16px + var(--sr))}
+  .scenes{grid-template-columns:minmax(0,1fr)}
+  .scene{min-height:64px}
+  .clockw{min-height:auto;gap:18px}
+  .ckeys{gap:10px}
+  .add{flex-wrap:wrap}.add .in{min-width:0}
+  .pad{grid-template-columns:repeat(3,70px);gap:14px}.pad button{width:70px;height:70px}
+  .sbody{padding:18px 14px 20px}}
+@media (max-width:430px){
+  .dock{gap:2px;padding:6px}
+  .dock .sep{display:none}
+  .dock .d{width:42px;height:42px;border-radius:14px}
+  .dock .d .ic{width:22px;height:22px}
+  .orbb{width:50px;height:50px;margin:0 2px}
+  :root{--dk:74px}}
+/* short screens (phones in landscape): hide the status bar, slimmer dock */
+@media (max-height:500px){
+  :root{--sb:0px;--dk:70px}
+  .sbar{display:none}
+  .dock{padding:5px;bottom:calc(6px + var(--sbt))}
+  .dock .d{width:44px;height:44px}
+  .orbb{width:52px;height:52px}
+  .page{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clockw{min-height:300px}
+  .lring{width:min(70vh,90vw)}
+  .lc{font-size:min(14vw,22vh)}
+  .ring{gap:10px}.ring .ic{width:48px;height:48px}
+  .sbody{padding:12px 16px}.log{min-height:60px}}
+@media (max-width:600px){.page>.w{flex-basis:100%}}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body;
